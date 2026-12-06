@@ -69,6 +69,14 @@ class PageTests(unittest.TestCase):
         for name, versions in seen.items():
             self.assertEqual(len(versions), 1, f"{name} is asked for at different versions: {versions}")
 
+    def test_the_cans_are_preloaded_at_the_version_script_js_imports(self):
+        # photography's <head> starts fetching cans.js early; if its ?v= differed from the one
+        # script.js imports, the browser would download the file twice and the head start is lost.
+        imported = re.findall(r'photography/cans\.js\?v=(\d+)', read("script.js"))
+        preloaded = re.findall(r'modulepreload" href="cans\.js\?v=(\d+)', read("photography/index.html"))
+        self.assertEqual(len(set(imported)), 1)
+        self.assertEqual(preloaded, imported[:1])
+
     def test_there_are_pages(self):
         self.assertIn("index.html", PAGES)
         self.assertGreater(len(PAGES), 5)

@@ -112,6 +112,14 @@ What building this site taught, in plain English. Grouped by topic, newest topic
 - **Fonts on a canvas:** text drawn into a canvas uses whatever font is ready at that instant, so wait for the font (and its stylesheet) before painting labels, or they come out in the fallback serif.
 
 
+## Waterfalls: why the cans were slow to appear
+Loading wasn't slow because any one thing was big; it was slow because each file was only discovered after the previous one arrived, a *waterfall* (picture a bar chart of downloads stepping down one after another). The browser can't fetch `three.js` until it has read `cans.js` and seen the `import` line.
+- **`<link rel="modulepreload">`** tells the browser in the page's `<head>` "you'll need these JavaScript modules", so it fetches them in parallel with everything else. **`<link rel="preload" as="style">`** does the same for a stylesheet without blocking the page from drawing.
+- **Prefetch on intent:** a pointer resting on a link is a strong hint of a click about 200–500ms later. Starting the download then hides most of the wait.
+- **`fetchPriority = "low"`** on an image tells the browser to let more urgent files go first.
+- The preloaded URL has to match the imported one exactly, `?v=` included, or the browser fetches it twice.
+- Measure before fixing: a profile showed the 3D drawing itself took ~20ms, so making the code faster wouldn't have helped.
+
 ## When GitHub Pages doesn't publish
 - Merging to `main` starts GitHub's "pages build and deployment" job: it builds the site, then a deploy step publishes it. Once in a while the deploy step hangs or reports "Deployment cancelled" even though the build was fine.
 - Re-running that job for the same commit can fail the same way, because GitHub already has a (stuck) deployment for that commit. A fresh commit gets a fresh deployment and goes through.
