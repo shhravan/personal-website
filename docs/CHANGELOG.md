@@ -4,6 +4,16 @@ Every change that reached the live site, newest first, with what it replaced and
 Each entry names the pull request (PR) and the commit on `main` just before it, so the site can
 be returned to how it looked.
 
+## Film cans load sooner
+- **Before:** `92108f8`
+- **Changed:** the cans used to load in a chain (page, then `script.js`, then `cans.js`, then three.js, then the label fonts), each step waiting for the one before. Now:
+  - the photography page's `<head>` starts all of them at once (`modulepreload` and `preload` hints)
+  - pointing at or tabbing to the photography link on any page starts fetching them, so they're usually ready by the click (from home: about 1.9s → 0.2s in testing)
+  - the strip photos hidden under the cans download at low priority, so they don't compete
+  - A test fails if the preloaded `cans.js` version and the imported one drift apart.
+- **Files:** `script.js`, `photography/cans.js`, `photography/index.html`, `tests/test_site.py`, cache numbers, LEARNING.
+- **To revert:** restore those from `92108f8`.
+
 ## Outside links open in a new tab
 - **Before:** `3d72a57`
 - **Changed:** every link that leaves the site now opens in a new tab (with `rel="noopener"`, so the new tab can't control this one): the `opticsbyshrvn` footer link on every page, the projects tile, and the five profile icons (GitHub, LinkedIn, X, YouTube Music, Substack). The site's own links keep their quick in-page navigation, so moving between pages doesn't reload. A test fails if a future outside link forgets it.

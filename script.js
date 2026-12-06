@@ -200,6 +200,7 @@ function startFilm(canvas) {
     const img = new Image();
     img.onload = () => { paintFrame(k, img); loading.delete(k); };
     img.onerror = () => loading.delete(k);
+    img.fetchPriority = "low";   // on photography the film cans' files come first
     img.src = filmUrl(order[k]);
   }
 
@@ -490,12 +491,29 @@ function startPhotography() {
   let stopCans = null, gone = false;
   const cansRoot = document.querySelector(".cans");
   if (cansRoot && window.WebGLRenderingContext) {
-    import(SITE + "photography/cans.js?v=11").then((m) => m.ready().then(() => {
+    warmCans().then((m) => {
       if (!gone) stopCans = m.start(cansRoot, tabs);
-    })).catch(() => document.body.classList.add("cans-off"));
+    }).catch(() => document.body.classList.add("cans-off"));
   } else document.body.classList.add("cans-off");
   return () => { gone = true; if (stopCans) stopCans(); stops.forEach((f) => f()); if (box.open) box.close(); box.remove(); };
 }
+
+// The film cans need three.js (a large file) and their label fonts. Fetching starts the moment a
+// visit to photography looks likely (a pointer over or focus on its link), so the cans are ready on
+// arrival; the photography page itself also lists them in its <head>. Fetched once per visit.
+let cansModule = null;
+function warmCans() {
+  if (!cansModule) {
+    cansModule = import(SITE + "photography/cans.js?v=12").then((m) => m.ready().then(() => m));
+    cansModule.catch(() => { cansModule = null; });   // a failed fetch can be tried again
+  }
+  return cansModule;
+}
+function warmOnIntent(e) {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (a && window.WebGLRenderingContext && a.pathname.endsWith("/photography/")) warmCans();
+}
+["pointerover", "focusin", "touchstart"].forEach((t) => document.addEventListener(t, warmOnIntent, { passive: true }));
 
 function initPage(e) {
   const fresh = !e;   // a real page load (or reload); page swaps from the top links pass the page:load event

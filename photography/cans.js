@@ -281,7 +281,8 @@ function startPour(kit, o, roll) {
 
 // ---------- fonts for the labels ----------
 // The page may have been reached by a page swap (theme.js), which doesn't bring a new <head>,
-// so the label fonts are added here, then waited for (never more than 2.5 seconds).
+// so the label fonts are added here, then waited for (never more than 3 seconds). On a full load
+// the page's <head> has already started fetching this stylesheet, so adding it costs nothing.
 let fontsLoaded = null;
 export function ready() {
   if (fontsLoaded) return fontsLoaded;
