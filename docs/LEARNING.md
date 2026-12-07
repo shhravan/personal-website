@@ -120,6 +120,8 @@ Loading wasn't slow because any one thing was big; it was slow because each file
 - The preloaded URL has to match the imported one exactly, `?v=` included, or the browser fetches it twice.
 - Measure before fixing: a profile showed the 3D drawing itself took ~20ms, so making the code faster wouldn't have helped.
 
+- The same trick makes page changes instant: the site fetches a page's HTML when you point at its link, and the click only swaps it in. Measure the dead time between click and change (a Playwright script that clicks and waits for `<main>` to change) to see it.
+
 ## When GitHub Pages doesn't publish
 - Merging to `main` starts GitHub's "pages build and deployment" job: it builds the site, then a deploy step publishes it. Once in a while the deploy step hangs or reports "Deployment cancelled" even though the build was fine.
 - Re-running that job for the same commit can fail the same way, because GitHub already has a (stuck) deployment for that commit. A fresh commit gets a fresh deployment and goes through.
