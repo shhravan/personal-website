@@ -4,6 +4,12 @@ Every change that reached the live site, newest first, with what it replaced and
 Each entry names the pull request (PR) and the commit on `main` just before it, so the site can
 be returned to how it looked.
 
+## Page changes feel instant
+- **Before:** `dc0556b`
+- **Changed:** moving between pages used to fetch the new page only after the click, so nothing happened for one network round trip (about 0.2s here, more on phones). Now a page is fetched as soon as a visit looks likely (pointer over its link, keyboard focus, or a finger touching it) and kept for the visit, so the click swaps instantly: 180–200ms → 15–50ms in testing.
+- **Files:** `theme.js`, cache numbers, LEARNING.
+- **To revert:** restore those from `dc0556b`.
+
 ## Film cans load sooner
 - **Before:** `92108f8`
 - **Changed:** the cans used to load in a chain (page, then `script.js`, then `cans.js`, then three.js, then the label fonts), each step waiting for the one before. Now:

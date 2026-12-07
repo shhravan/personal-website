@@ -704,11 +704,32 @@
     // the letter field and the player are never reloaded, so the song keeps going.
     // If anything goes wrong, we fall back to a normal page load.
     var shown = location.pathname;
+    // Each page is fetched once, as soon as a visit looks likely (a pointer over its link, or
+    // keyboard focus), so by the click it has usually arrived and the swap is instant.
+    var pages = {};
+    function fetchPage(href) {
+      href = href.split("#")[0];
+      if (!pages[href]) {
+        pages[href] = fetch(href).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        });
+        pages[href].catch(function () { delete pages[href]; });   // a failed fetch can be tried again
+      }
+      return pages[href];
+    }
+    function ownPage(a) {
+      if (!a || a.target || a.hasAttribute("download") || a.protocol.indexOf("http") !== 0) return false;
+      if (a.origin !== location.origin) return false;   // other sites' links load normally
+      return /(\/|\.html)$/.test(a.pathname);
+    }
+    function warm(e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (ownPage(a) && a.pathname !== location.pathname) fetchPage(a.href);
+    }
+    ["pointerover", "focusin", "touchstart"].forEach(function (t) { document.addEventListener(t, warm, { passive: true }); });
     function go(href, push) {
-      fetch(href).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.text();
-      }).then(function (html) {
+      fetchPage(href).then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
         var main = doc.querySelector("main"), logo = doc.querySelector(".logo");
         if (!main) throw new Error("no main");
@@ -727,8 +748,7 @@
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest("a");
-      if (!a || a.target || a.hasAttribute("download") || a.protocol.indexOf("http") !== 0) return;
-      if (a.origin !== location.origin || !/(\/|\.html)$/.test(a.pathname)) return;   // only our own pages
+      if (!ownPage(a)) return;   // only our own pages
       if (a.pathname === location.pathname && a.hash) return;                         // same-page #jump
       e.preventDefault();
       if (a.pathname !== location.pathname) go(a.href, true);
