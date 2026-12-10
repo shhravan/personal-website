@@ -4,6 +4,12 @@ Every change that reached the live site, newest first, with what it replaced and
 Each entry names the pull request (PR) and the commit on `main` just before it, so the site can
 be returned to how it looked.
 
+## Projects: harvard undergraduate india forum
+- **Before:** `e97ccd6`
+- **Changed:** a new tile on projects for the Harvard Undergraduate India Forum site (India Uncharted, Mumbai, March 2027), with a screenshot of its home page. It links to the GitHub Pages address until the forum's own domain is live. Tile names that wrap to two lines now sit tighter.
+- **Files:** `projects/index.html`, `images/projects/huif.webp`, `styles.css`, cache numbers.
+- **To revert:** restore those from `e97ccd6` and delete the image.
+
 ## Page changes feel instant
 - **Before:** `dc0556b`
 - **Changed:** moving between pages used to fetch the new page only after the click, so nothing happened for one network round trip (about 0.2s here, more on phones). Now a page is fetched as soon as a visit looks likely (pointer over its link, keyboard focus, or a finger touching it) and kept for the visit, so the click swaps instantly: 180–200ms → 15–50ms in testing.

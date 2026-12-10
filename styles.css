@@ -895,8 +895,8 @@ main.ledger { animation: page-in .45s cubic-bezier(.2, .8, .2, 1) both; }   /* o
 a.tile:hover img, a.tile:hover .tile-type { transform: translateY(-3px); }
 .tile-type { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; font-size: 1.9rem; background: var(--wash); }
 .tile-type img { width: 3.2rem; height: 3.2rem; aspect-ratio: 1; box-shadow: none; border-radius: 0.6rem; }
-.tile-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.9rem; }
-.tile-row b { font-weight: 500; font-size: 1.2em; }
+.tile-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; }
+.tile-row b { font-weight: 500; font-size: 1.2em; line-height: 1.15; }
 .tile-year { font-family: "Silkscreen", monospace; font-size: 0.62em; letter-spacing: 0.18em; color: var(--soft); }
 .tile-line { font-style: italic; color: var(--soft); font-size: 0.9em; line-height: 1.4; margin-top: 0.15rem; }
 .gh-icon { display: inline-flex; line-height: 0; color: var(--soft); text-decoration: none; }
