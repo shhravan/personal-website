@@ -4,6 +4,12 @@ Every change that reached the live site, newest first, with what it replaced and
 Each entry names the pull request (PR) and the commit on `main` just before it, so the site can
 be returned to how it looked.
 
+## Projects: forum tile uses the official domain
+- **Before:** `8f9cef7`
+- **Changed:** the Harvard Undergraduate India Forum tile now links to `www.harvardundergraduateindiaforum.com` instead of the temporary GitHub Pages address. Picture and wording unchanged.
+- **Files:** `projects/index.html`.
+- **To revert:** restore it from `8f9cef7`.
+
 ## Projects: harvard undergraduate india forum
 - **Before:** `e97ccd6`
 - **Changed:** a new tile on projects for the Harvard Undergraduate India Forum site (India Uncharted, Mumbai, March 2027), with a screenshot of its home page. It links to the GitHub Pages address until the forum's own domain is live. Tile names that wrap to two lines now sit tighter.
